@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marks Calculator | Spoorthi</title>
+<link rel="stylesheet" href="../style1.css">
+</head><body><nav>
+  <span class="logo">Spoorthi</span>
+  <a href="../index1.html">Home</a>
+  <a href="../resume1.html">Resume</a>
+  <a href="../biodata1.html">Bio-data</a>
+  <button onclick="toggleTheme()">☼</button>
+</nav><div class="container">
+  <div class="card"><h2>Student Marks &amp; Grade Calculator</h2>
+
+<p class="muted">Enter marks out of 100 for each subject.</p>
+
+<input id="s1" type="number" placeholder="Subject 1">
+<input id="s2" type="number" placeholder="Subject 2">
+<input id="s3" type="number" placeholder="Subject 3">
+<input id="s4" type="number" placeholder="Subject 4">
+<input id="s5" type="number" placeholder="Subject 5">
+
+<button class="btn" onclick="calcMarks()">Calculate</button>
+
+<div id="result"></div>
+
+<br>
+
+<a class="btn noprint" href="../resume1.html#projects">
+  ← Back to Resume
+</a>
+
+  </div>
+</div><footer>© 2026 Spoorthi | Web Technology Lab</footer><script src="../script1.js"></script><script>
+function calcMarks(){
+
+  var total = 0;
+
+  for(var i = 1; i <= 5; i++){
+
+    var v = parseFloat(document.getElementById("s" + i).value);
+
+    if(isNaN(v) || v < 0 || v > 100){
+      alert("Enter valid marks (0 to 100) for all 5 subjects");
+      return;
+    }
+
+    total += v;
+  }
+
+  var percent = total / 5;
+  var grade;
+
+  if(percent >= 85)
+    grade = "Distinction";
+  else if(percent >= 60)
+    grade = "First Class";
+  else if(percent >= 50)
+    grade = "Second Class";
+  else if(percent >= 35)
+    grade = "Pass";
+  else
+    grade = "Fail";
+
+  document.getElementById("result").innerHTML =
+    "<h3>Total: " + total + " / 500</h3>" +
+    "<h3>Percentage: " + percent.toFixed(2) + "%</h3>" +
+    "<h3>Grade: " + grade + "</h3>";
+}
+</script></body>
+</html>

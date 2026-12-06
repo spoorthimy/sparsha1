@@ -1,0 +1,99 @@
+:root{
+--bg:#fdf2f8;
+--card:#ffffff;
+--text:#2a1a3d;
+--purple:#6d28d9;
+--pink:#ec4899;
+--orange:#ff7a1a;
+--muted:#6b5b7b;
+}
+body.dark{
+--bg:#150f24;
+--card:#221838;
+--text:#f3e8ff;
+--purple:#a78bfa;
+--pink:#f472b6;
+--muted:#b9a6d3;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+
+/* ===== Navbar ===== */
+nav{
+display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;
+padding:14px 12px;color:#fff;
+background:linear-gradient(90deg,#1e1b4b,#4c1d95,#be185d);
+box-shadow:0 4px 14px #0004;
+position:sticky;top:0;z-index:10;
+}
+nav .logo{width:100%;text-align:center;font-size:24px;font-weight:bold;letter-spacing:2px}
+nav .logo::before{content:"✦ ";color:#fcd34d}
+nav a{color:#fff;text-decoration:none;padding:10px 18px;border-radius:30px;font-size:17px}
+nav a.active{background:linear-gradient(90deg,#ff5f6d,#ff8a00);font-weight:bold;box-shadow:0 4px 12px #ff7a1a66}
+nav button{background:none;border:2px solid #ffffff99;color:#fff;font-size:18px;border-radius:30px;padding:8px 14px;cursor:pointer}
+
+.container{max-width:800px;margin:auto;padding:16px}
+
+/* ===== Cards ===== */
+.card{
+position:relative;overflow:hidden;
+background:var(--card);padding:22px 18px;border-radius:22px;margin:18px 0;
+box-shadow:0 6px 20px #6d28d933;
+}
+.card::before{
+content:"";position:absolute;top:0;left:0;right:0;height:7px;
+background:linear-gradient(90deg,var(--purple),var(--pink));
+}
+h2{color:var(--purple);margin-top:10px}
+h2::before{content:"◆ ";color:var(--pink);font-size:.8em}
+h3{color:var(--purple);margin-bottom:4px}
+a{color:var(--purple)}
+.muted{color:var(--muted)}
+
+/* ===== Hero ===== */
+.hero{
+text-align:center;color:#fff;padding:28px 16px;
+background:linear-gradient(135deg,#c13fb8,#ec4899 60%,#f4695f);
+}
+.hero::before{display:none}
+.hero::after{
+content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;
+border-radius:50%;background:#ffffff22;
+}
+.hero img{
+width:150px;height:150px;border-radius:50%;object-fit:cover;
+border:5px solid #fff;box-shadow:0 0 0 10px #ffffff44,0 8px 20px #0004;
+}
+.hero h1{color:#fff;font-size:38px;margin:8px 0;text-shadow:0 3px 8px #0003}
+.hero p{color:#fff}
+.hero .role{color:#fde68a;font-weight:bold;font-size:22px}
+
+/* ===== Buttons ===== */
+.btn{
+display:inline-block;background:var(--purple);color:#fff;padding:12px 26px;
+border-radius:40px;text-decoration:none;border:0;margin:6px;font-size:17px;font-weight:bold;
+box-shadow:0 4px 12px #0003;cursor:pointer;
+}
+.hero .btn{background:#fff;color:var(--purple)}
+.hero .btn + .btn{background:transparent;color:#fff;border:2px solid #fff}
+
+/* ===== Skill bars ===== */
+.bar{background:#a78bfa33;border-radius:10px;height:12px;margin:4px 0 14px}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:10px;transition:width 1s}
+
+/* ===== Tables / inputs ===== */
+table{width:100%;border-collapse:collapse}
+td{padding:9px 6px;border-bottom:1px solid #a78bfa44}
+td:first-child{font-weight:bold;width:40%;color:var(--purple)}
+input,textarea,select{
+width:100%;padding:11px;margin:6px 0;border:1px solid #a78bfa88;
+border-radius:12px;background:var(--card);color:var(--text);font-family:inherit;
+}
+footer{text-align:center;padding:18px;color:var(--muted)}
+
+@media print{
+nav,.noprint,footer{display:none}
+body{background:#fff;color:#000}
+.card{box-shadow:none}
+.card::before{display:none}
+}

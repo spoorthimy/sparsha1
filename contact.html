@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Form | Spoorthi</title>
+<link rel="stylesheet" href="../style1.css">
+</head><body><nav>
+  <span class="logo">Spoorthi</span>
+  <a href="../index1.html">Home</a>
+  <a href="../resume1.html">Resume</a>
+  <a href="../biodata1.html">Bio-data</a>
+  <button onclick="toggleTheme()">☼</button>
+</nav><div class="container">
+  <div class="card">
+    <h2>Contact Form</h2><input id="cname" placeholder="Your Name">
+
+<input id="cemail" type="email" placeholder="Your Email">
+
+<textarea id="cmsg" rows="4" placeholder="Your Message"></textarea>
+
+<button class="btn" onclick="sendMsg()">Send Message</button>
+
+<p id="status"></p>
+
+<a class="btn noprint" href="../resume1.html#projects">
+  ← Back to Resume
+</a>
+
+  </div>
+</div><footer>© 2026 Spoorthi | Web Technology Lab</footer><script src="../script1.js"></script><script>
+function sendMsg(){
+
+  var n = document.getElementById("cname").value.trim();
+  var e = document.getElementById("cemail").value.trim();
+  var m = document.getElementById("cmsg").value.trim();
+
+  var s = document.getElementById("status");
+
+  var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if(n === "" || e === "" || m === ""){
+    s.textContent = "Please fill all the fields.";
+    return;
+  }
+
+  if(!ok.test(e)){
+    s.textContent = "Please enter a valid email address.";
+    return;
+  }
+
+  s.textContent = "Thank you, " + n + "! Your message has been sent.";
+
+  document.getElementById("cname").value = "";
+  document.getElementById("cemail").value = "";
+  document.getElementById("cmsg").value = "";
+}
+</script></body>
+</html>

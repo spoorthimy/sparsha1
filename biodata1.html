@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bio-data | Spoorthi</title>
+<link rel="stylesheet" href="style1.css">
+</head>
+<body>
+<nav>
+  <span class="logo">Spoorthi</span>
+  <a href="index1.html">Home</a>
+  <a href="resume1.html">Resume</a>
+  <a href="biodata1.html" class="active">Bio-data</a>
+  <button onclick="toggleTheme()">☼</button>
+</nav>
+
+<div class="container">
+
+  <form id="bioForm" class="noprint">
+    <div class="card">
+      <h2>Personal Details</h2>
+      <input id="name" placeholder="Full Name" value="Spoorthi" required>
+      <input id="dob" type="date">
+      <select id="gender">
+        <option value="">Select Gender</option>
+        <option>Female</option>
+        <option>Male</option>
+        <option>Other</option>
+      </select>
+      <input id="father" placeholder="Father's Name">
+      <input id="mother" placeholder="Mother's Name">
+      <input id="lang" placeholder="Languages Known (Kannada, English...)">
+      <input id="hobby" placeholder="Hobbies">
+      <textarea id="address" rows="2" placeholder="Address"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>Academic Details</h2>
+      <input id="usn" placeholder="USN" value="4RA25CS425">
+      <input id="college" placeholder="College Name" value="Rajeev Institute Of Technology">
+      <input id="branch" placeholder="Branch (CSE)" value="CSE">
+      <input id="sem" placeholder="Semester">
+      <input id="cgpa" placeholder="CGPA" value="8.4">
+      <input id="p12" placeholder="12th Percentage" value="84.5">
+      <input id="p10" placeholder="10th Percentage" value="95.09">
+    </div>
+
+    <div class="card">
+      <h2>Contact Information</h2>
+      <input id="email" type="email" placeholder="Email" value="spoorthispoorthi718@gmail.com">
+      <input id="phone" type="tel" placeholder="Phone Number">
+    </div>
+
+    <div style="text-align:center">
+      <button type="button" class="btn" onclick="showBio()">Show Biodata</button>
+      <button type="button" class="btn" onclick="printBio()">Print / Save as PDF</button>
+      <button type="button" class="btn" onclick="resetBio()">Reset</button>
+    </div>
+  </form>
+
+  <div id="output" class="card" style="display:none"></div>
+
+</div>
+
+<footer>© 2026 Spoorthi | Web Technology Lab</footer>
+<script src="script1.js"></script>
+</body>
+</html>
