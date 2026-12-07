@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact Form | Spoorthi</title>
+
+<link rel="stylesheet" href="../style1.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+</head>
+
+<body>
+
+<nav>
+    <span class="logo">Spoorthi</span>
+    <a href="../index1.html">Home</a>
+    <a href="../resume1.html">Resume</a>
+    <a href="../biodata1.html">Bio-data</a>
+    <button onclick="toggleTheme()">☼</button>
+</nav>
+
+<div class="container">
+    <div class="card">
+
+        <h2>Contact Form</h2>
+
+        <form id="contact-form">
+
+            <input type="text"
+                   name="name"
+                   placeholder="Your Name"
+                   required>
+
+            <input type="email"
+                   name="email"
+                   placeholder="Your Email"
+                   required>
+
+            <textarea name="message"
+                      rows="4"
+                      placeholder="Your Message"
+                      required></textarea>
+
+            <button class="btn" type="submit">
+                Send Message
+            </button>
+
+            <p id="status"></p>
+
+        </form>
+
+        <br>
+
+        <a class="btn noprint" href="../resume1.html#projects">
+            ← Back to Resume
+        </a>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 Spoorthi | Web Technology Lab
+</footer>
+
+<script src="../script1.js"></script>
+
+<script>
+(function() {
+    emailjs.init({
+        publicKey: "uPeHp_EsV3l5ovz80"
+    });
+})();
+
+document.getElementById("contact-form").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    var status = document.getElementById("status");
+    var button = this.querySelector("button");
+
+    button.disabled = true;
+    status.textContent = "Sending message...";
+
+    emailjs.sendForm(
+        "service_vkb4jp7",
+        "template_u8sc2wd",
+        this
+    ).then(function() {
+
+        status.textContent = "Message sent successfully!";
+        document.getElementById("contact-form").reset();
+        button.disabled = false;
+
+    }, function(error) {
+
+        status.textContent = "Message not sent. Please try again.";
+        console.log("EmailJS Error:", error);
+        button.disabled = false;
+
+    });
+
+});
+</script>
+
+</body>
+</html>
